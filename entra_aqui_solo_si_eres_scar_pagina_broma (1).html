@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>entra aqui solo si eres scarlet</title>
+  <style>
+    :root{--accent: #ff4d6d}
+    html,body{height:100%;margin:0}
+    body{
+      background:#000;
+      color:#fff;
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:24px;
+    }
+    .card{
+      max-width:720px;width:100%;
+      padding:36px 28px;border-radius:12px;
+      backdrop-filter: blur(6px);
+    }
+    h1{font-size:clamp(28px,6vw,44px);margin:0 0 10px;color:var(--accent)}
+    p{margin:0 0 22px;font-size:18px;opacity:0.95}
+    .btns{display:flex;gap:14px;justify-content:center}
+    button{
+      background:transparent;border:2px solid var(--accent);
+      color:var(--accent);padding:10px 18px;border-radius:10px;font-size:16px;cursor:pointer;
+      transition:transform .12s ease,background .12s ease,color .12s ease;
+    }
+    button:hover{transform:translateY(-4px)}
+    button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+    small{display:block;margin-top:18px;color:#aaa}
+    .secret{margin-top:18px;font-size:13px;color:#888}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Hola Scarly, ¿cómo estás?</h1>
+    <p>Si eres <strong>Scarlet</strong> haz clic en el botón que mejor te describa.</p>
+
+    <div class="btns">
+      <button id="bien" class="primary">Bien</button>
+      <button id="mal">Mal</button>
+    </div>
+
+    <small id="mensaje"></small>
+    <div class="secret">Todos los caminos llevan a Roma</div>
+  </main>
+
+  <script>
+    const PROFILE_URL = 'https://www.roblox.com/es/users/4955210247/profile';
+
+    const bien = document.getElementById('bien');
+    const mal = document.getElementById('mal');
+    const msg = document.getElementById('mensaje');
+
+    function redirect(label){
+      msg.textContent = `Redirigiendo a tu perfil (${label})...`;
+      setTimeout(()=>{
+        window.location.href = PROFILE_URL;
+      }, 400);
+    }
+
+    bien.addEventListener('click', ()=> redirect('Bien'));
+    mal.addEventListener('click', ()=> redirect('Mal'));
+  </script>
+</body>
+</html>
